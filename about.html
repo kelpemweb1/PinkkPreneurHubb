@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - PinkPreneur Hub</title>
+    <link rel="shortcut icon" href="gmb/favicon.ico.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* About-page only extras */
+        .about-hero-section {
+            padding: 110px 8% 70px;
+            text-align: center;
+            position: relative;
+        }
+
+        .campus-card {
+            background: linear-gradient(135deg, var(--pink-primary) 0%, #c084fc 100%);
+            border-radius: 28px;
+            padding: 50px 44px;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            margin: 0 auto 60px;
+            max-width: 860px;
+            box-shadow: var(--shadow-pink);
+        }
+
+        .campus-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Ccircle cx='20' cy='20' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .campus-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 14px;
+            color: #fff !important;
+        }
+
+        .campus-card p { color: rgba(255,255,255,0.88); line-height: 1.8; font-size: 1rem; }
+
+        .campus-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 24px;
+            justify-content: center;
+        }
+
+        .campus-badge {
+            background: rgba(255,255,255,0.18);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            backdrop-filter: blur(6px);
+        }
+
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            max-width: 1100px;
+            margin: 30px auto 0;
+        }
+
+        .concept-card {
+            background: var(--bg-white);
+            border-radius: 22px;
+            padding: 36px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(255,102,160,0.09);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .concept-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-pink);
+        }
+
+        .concept-card-icon {
+            width: 54px;
+            height: 54px;
+            background: linear-gradient(135deg, rgba(255,102,160,0.15), rgba(192,132,252,0.15));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: var(--pink-primary);
+            margin-bottom: 18px;
+        }
+
+        .concept-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .concept-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.75;
+        }
+
+        /* === Animated Brand Name Section === */
+        #name-trigger-section {
+            padding: 80px 8%;
+            text-align: center;
+            position: relative;
+        }
+
+        #nav-logo-clone {
+            display: none; /* JS will control it */
+        }
+
+        .name-center-stage {
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .animated-title-display {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--pink-primary), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 20px 0 16px;
+            opacity: 0;
+            transform: scale(0.75) translateY(20px);
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.25,0.8,0.25,1);
+        }
+
+        .animated-title-display.revealed {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        .name-breakdown {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 24px 0 32px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease 0.25s, transform 0.6s ease 0.25s;
+        }
+
+        .name-breakdown.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .name-part {
+            background: rgba(255,102,160,0.07);
+            border: 1.5px solid rgba(255,102,160,0.2);
+            border-radius: 16px;
+            padding: 20px 28px;
+            text-align: center;
+            min-width: 150px;
+        }
+
+        .name-part-word {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 800;
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, var(--pink-primary), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 6px;
+        }
+
+        .name-part-meaning {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .name-desc-text {
+            max-width: 660px;
+            margin: 0 auto;
+            color: var(--text-muted);
+            font-size: 0.97rem;
+            line-height: 1.8;
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.6s ease 0.45s, transform 0.6s ease 0.45s;
+        }
+
+        .name-desc-text.revealed { opacity: 1; transform: translateY(0); }
+
+        /* Logo showcase */
+        .logo-showcase-section {
+            padding: 70px 8%;
+            background: linear-gradient(135deg, rgba(255,102,160,0.04), rgba(192,132,252,0.04));
+            text-align: center;
+        }
+
+        .logo-card {
+            max-width: 700px;
+            margin: 36px auto 0;
+            background: var(--bg-white);
+            border-radius: 28px;
+            padding: 50px 44px;
+            box-shadow: var(--shadow-pink);
+            border: 1px solid rgba(255,102,160,0.12);
+        }
+
+        .logo-img-wrap {
+            width: 160px;
+            height: 160px;
+            border-radius: 36px;
+            background: linear-gradient(135deg, var(--pink-primary), var(--accent-purple));
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            box-shadow: var(--shadow-pink);
+            overflow: hidden;
+        }
+
+        .logo-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 12px;
+        }
+
+        .logo-meaning-items {
+            display: grid;
+            gap: 14px;
+            text-align: left;
+            margin-top: 28px;
+        }
+
+        .logo-m-row {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            padding: 14px 18px;
+            background: var(--pink-pastel);
+            border-radius: 14px;
+            border: 1px solid rgba(255,102,160,0.1);
+        }
+
+        .logo-m-row i { color: var(--pink-primary); flex-shrink: 0; margin-top: 2px; }
+
+        .logo-m-row strong {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 800;
+            margin-bottom: 3px;
+            color: var(--text-main);
+        }
+
+        .logo-m-row span { font-size: 0.84rem; color: var(--text-muted); line-height: 1.6; }
+
+        /* Color palette */
+        .color-section {
+            padding: 70px 8%;
+            text-align: center;
+        }
+
+        .swatches {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 36px;
+        }
+
+        .swatch {
+            text-align: center;
+        }
+
+        .swatch-box {
+            width: 90px;
+            height: 90px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        .swatch-name {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-main);
+            display: block;
+        }
+
+        .swatch-hex {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-family: monospace;
+        }
+
+        /* Dark mode */
+        body.dark-theme .concept-card {
+            background: var(--card-dark);
+            border-color: rgba(255,102,160,0.15);
+        }
+
+        body.dark-theme .concept-card h4 { color: var(--text-light) !important; }
+
+        body.dark-theme .logo-card {
+            background: var(--card-dark);
+            border-color: rgba(255,102,160,0.2);
+        }
+
+        body.dark-theme .logo-m-row {
+            background: rgba(255,102,160,0.08);
+            border-color: rgba(255,102,160,0.15);
+        }
+
+        body.dark-theme .logo-m-row strong { color: var(--text-light); }
+
+        body.dark-theme .name-part {
+            background: rgba(255,102,160,0.1);
+            border-color: rgba(255,102,160,0.25);
+        }
+
+        @media (max-width: 768px) {
+            .campus-card { padding: 36px 24px; }
+            .logo-card { padding: 36px 24px; }
+            .swatches { gap: 14px; }
+            .swatch-box { width: 70px; height: 70px; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="page-loader">
+    <div class="loader-ring"></div>
+    <div class="loader-logo">PinkPreneur Hub</div>
+</div>
+<canvas id="particle-canvas"></canvas>
+<div class="cursor-glow"></div>
+<button id="back-to-top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<header>
+    <div class="logo" id="header-logo">
+        <img src="gmb/logo.png.png" alt="Logo PinkPreneur" class="nav-logo">
+        <h2 id="header-brand-name">PinkPreneur <span>Hub</span></h2>
+    </div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About</a>
+        <a href="layanan.html">Layanan</a>
+        <a href="portofolia.html">Portofolio</a>
+        <a href="tim.html">Tim Kami</a>
+        <a href="kontak.html">Kontak</a>
+        <div class="translate-wrapper">
+            <button id="translate-btn" class="toggle-btn" title="Ubah Bahasa"><i class="fa-solid fa-language"></i></button>
+            <div id="translate-dropdown" class="translate-dropdown">
+                <div id="google_translate_element"></div>
+            </div>
+        </div>
+        <button id="dark-mode-toggle" class="toggle-btn"><i class="fa-solid fa-moon"></i></button>
+    </nav>
+</header>
+
+<!-- PAGE HEADER -->
+<section class="page-header">
+    <span class="section-eyebrow">Filosofi & Identitas Kami</span>
+    <h1 class="gradient-text">About PinkPreneur Hub</h1>
+    <p>Cerita di balik nama, warna, logo, dan semangat yang mendorong kami membangun platform digital ini.</p>
+</section>
+
+<!-- SECTION 1: KAMPUS & LATAR BELAKANG -->
+<section style="padding: 60px 8% 20px; max-width: 1400px; margin: 0 auto;">
+    <div class="campus-card reveal">
+        <div style="position:relative; z-index:1;">
+            <span class="section-eyebrow" style="background:rgba(255,255,255,0.2); border-color:rgba(255,255,255,0.35); color:#fff;">Universitas Dinamika Bangsa · Jambi</span>
+            <h3>Lahir dari Bangku Kuliah, Berdampak Nyata</h3>
+            <p>Kami adalah dua mahasiswa Teknik Informatika di Universitas Dinamika Bangsa (UNAMA) Jambi yang mendapat tugas kelompok dari dosen: membangun sebuah website bertema UMKM. Tapi daripada mengambil konsep yang sudah umum, kami memutuskan untuk memakai pendekatan yang lebih personal — membayangkan jika kampus kami sendiri yang "menjadi" sebuah UMKM.</p>
+            <div class="campus-badges">
+                <div class="campus-badge"><i class="fa-solid fa-graduation-cap"></i> UNAMA Jambi</div>
+                <div class="campus-badge"><i class="fa-solid fa-microchip"></i> Teknik Informatika</div>
+                <div class="campus-badge"><i class="fa-solid fa-users"></i> Tugas Kelompok</div>
+                <div class="campus-badge"><i class="fa-solid fa-calendar"></i> Est. 2026</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 2: KONSEP & TEMA -->
+<section style="padding: 40px 8% 60px; max-width: 1400px; margin: 0 auto;">
+    <div style="text-align:center; margin-bottom:36px;" class="reveal">
+        <span class="section-eyebrow">Ide & Konsep</span>
+        <h2 class="section-title">Bagaimana Kami Menemukan Konsep Ini</h2>
+        <p class="section-subtitle">Satu pertanyaan sederhana menuntun kami ke sebuah konsep yang unik.</p>
+    </div>
+
+    <div class="concept-grid">
+        <div class="concept-card reveal reveal-delay-1">
+            <div class="concept-card-icon"><i class="fa-solid fa-lightbulb"></i></div>
+            <h4>Pertanyaan Awalnya</h4>
+            <p>Saat mendapat tugas UMKM, kami bertanya: <em>"Jika kampus kami menjadi sebuah UMKM, usaha seperti apa yang paling menggambarkan UNAMA?"</em> Pertanyaan ini yang menjadi titik awal segalanya.</p>
+        </div>
+        <div class="concept-card reveal reveal-delay-2">
+            <div class="concept-card-icon"><i class="fa-solid fa-building-columns"></i></div>
+            <h4>Jurusan-Jurusan di UNAMA</h4>
+            <p>UNAMA memiliki jurusan Teknik Informatika (TI), Sistem Informasi (SI), Manajemen, Sistem Komputer (SK), dan Bisnis Digital. Kombinasi ini mengarah ke satu kesimpulan: jasa digital adalah representasi paling tepat dari kampus kami.</p>
+        </div>
+        <div class="concept-card reveal reveal-delay-3">
+            <div class="concept-card-icon"><i class="fa-solid fa-rocket"></i></div>
+            <h4>Kesimpulan: Digital Agency</h4>
+            <p>Kami menyimpulkan bahwa jika UNAMA menjadi UMKM, layanan yang ditawarkan adalah: pembuatan website, branding logo, desain grafis, dan manajemen media sosial — persis seperti yang dilakukan oleh sebuah digital agency profesional.</p>
+        </div>
+        <div class="concept-card reveal reveal-delay-1">
+            <div class="concept-card-icon"><i class="fa-solid fa-store"></i></div>
+            <h4>Sasaran: UMKM Lokal Jambi</h4>
+            <p>Setelah menentukan jenis usahanya, kami memilih target pasar yang relevan dengan lingkungan kampus: para pelaku UMKM lokal di Jambi yang membutuhkan digitalisasi namun belum punya akses ke jasa profesional yang terjangkau.</p>
+        </div>
+        <div class="concept-card reveal reveal-delay-2">
+            <div class="concept-card-icon"><i class="fa-solid fa-robot"></i></div>
+            <h4>Nama & Logo: Kolaborasi dengan AI</h4>
+            <p>Nama "PinkPreneur Hub" dipilih dari rekomendasi AI yang kami prompt dengan deskripsi konsep bisnis kami. Logo yang digunakan juga merupakan hasil dari prompt kreatif yang kami berikan ke AI image generator — sebuah simbol modern kolaborasi manusia dan teknologi.</p>
+        </div>
+        <div class="concept-card reveal reveal-delay-3">
+            <div class="concept-card-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <h4>Dari Tugas ke Dampak Nyata</h4>
+            <p>Walaupun bermula sebagai tugas kuliah, kami merancang website ini seolah-olah ia adalah produk nyata yang bisa digunakan. Setiap detail — dari animasi hingga sistem kontak — dibuat dengan standar kualitas yang bisa berdampak di dunia nyata.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 3: ARTI NAMA (ANIMASI) -->
+<section id="name-trigger-section">
+    <div style="text-align:center; margin-bottom:10px;" class="reveal">
+        <span class="section-eyebrow">Identitas Verbal</span>
+        <h2 class="section-title">Arti di Balik Nama Kami</h2>
+    </div>
+
+    <div class="name-center-stage">
+        <!-- Animated brand name that appears from header -->
+        <div class="animated-title-display" id="big-brand-name">PinkPreneur Hub</div>
+
+        <div class="name-breakdown" id="name-breakdown">
+            <div class="name-part">
+                <span class="name-part-word">Pink</span>
+                <span class="name-part-meaning">Identitas & Warna</span>
+            </div>
+            <div class="name-part">
+                <span class="name-part-word">Preneur</span>
+                <span class="name-part-meaning">Entrepreneurship</span>
+            </div>
+            <div class="name-part">
+                <span class="name-part-word">Hub</span>
+                <span class="name-part-meaning">Pusat Kolaborasi</span>
+            </div>
+        </div>
+
+        <p class="name-desc-text" id="name-desc">
+            <strong style="color:var(--pink-primary);">Pink</strong> merujuk langsung pada identitas visual Universitas Dinamika Bangsa — warna almamater dan branding kampus kami. Ini adalah penghormatan kepada institusi yang membentuk kami. <strong style="color:var(--accent-purple);">Preneur</strong> adalah singkatan dari <em>Entrepreneur</em>, menegaskan semangat kewirausahaan digital yang menjadi inti layanan kami: membantu UMKM naik kelas. <strong style="color:var(--pink-dark);">Hub</strong> berarti pusat — tempat di mana ide, kreativitas, dan solusi digital bertemu untuk menghasilkan produk yang bermakna bagi usaha lokal Jambi.
+        </p>
+    </div>
+</section>
+
+<!-- SECTION 4: LOGO & FILOSOFI -->
+<section class="logo-showcase-section">
+    <span class="section-eyebrow">Identitas Visual</span>
+    <h2 class="section-title reveal">Logo & Filosofinya</h2>
+    <p class="section-subtitle reveal">Setiap elemen pada logo kami dipilih dengan maksud — bukan sekadar estetika semata.</p>
+
+    <div class="logo-card reveal">
+        <div class="logo-img-wrap">
+            <img src="gmb/logo.png.png" alt="Logo PinkPreneur Hub" onerror="this.style.display='none'; this.parentNode.innerHTML='<i class=\'fa-solid fa-star\' style=\'color:#fff; font-size:4rem;\'></i>'">
+        </div>
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.6rem; font-weight:800; margin-bottom:8px;">PinkPreneur Hub</h3>
+        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:8px;">Logo dihasilkan melalui AI image generation dengan prompt yang kami rancang sendiri — mengombinasikan nilai estetika, teknologi, dan identitas lokal Jambi.</p>
+
+        <div class="logo-meaning-items">
+            <div class="logo-m-row">
+                <i class="fa-solid fa-star"></i>
+                <div>
+                    <strong>Bentuk Dinamis & Modern</strong>
+                    <span>Siluet logo mencerminkan dinamika dan pergerakan — representasi dari sifat industri digital yang selalu berkembang dan beradaptasi dengan kebutuhan pasar.</span>
+                </div>
+            </div>
+            <div class="logo-m-row">
+                <i class="fa-solid fa-palette"></i>
+                <div>
+                    <strong>Dominasi Warna Pink</strong>
+                    <span>Warna pink yang dominan bukan sekadar estetika — ini adalah referensi langsung ke warna almamater UNAMA Jambi. Setiap kali klien melihat logo kami, ada hubungan implisit dengan institusi yang melahirkan kami.</span>
+                </div>
+            </div>
+            <div class="logo-m-row">
+                <i class="fa-solid fa-code"></i>
+                <div>
+                    <strong>Sentuhan Teknologi</strong>
+                    <span>Elemen visual pada logo mengandung nuansa digital dan teknologi — menggambarkan kompetensi kami di bidang Teknik Informatika yang menjadi fondasi setiap layanan yang kami tawarkan.</span>
+                </div>
+            </div>
+            <div class="logo-m-row">
+                <i class="fa-solid fa-handshake"></i>
+                <div>
+                    <strong>Filosofi Kolaborasi</strong>
+                    <span>Logo diciptakan dari kolaborasi antara kreativitas manusia (konsep & prompt dari kami) dan kecerdasan buatan (eksekusi visual oleh AI) — mencerminkan pendekatan kami yang selalu mengombinasikan kemampuan manusia dan teknologi terkini.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 5: WARNA & TEMA -->
+<section class="color-section">
+    <span class="section-eyebrow">Palet Visual</span>
+    <h2 class="section-title reveal">Mengapa Warna Pink?</h2>
+    <p class="section-subtitle reveal">Pilihan warna kami bukan keputusan estetika semata — ada alasan akademis dan identitas yang mendalam di baliknya.</p>
+
+    <div class="about-content-card reveal" style="max-width:860px; margin: 30px auto; text-align:left;">
+        <p style="line-height:1.9; font-size:0.97rem; margin-bottom:20px;">Universitas Dinamika Bangsa (UNAMA) Jambi dikenal dengan branding institucionalnya yang menggunakan <strong>warna pink sebagai warna identitas utama</strong> — mulai dari almamater mahasiswa, logo universitas, hingga material promosi kampus. Warna ini sudah melekat kuat dalam benak seluruh civitas akademika UNAMA.</p>
+        <p style="line-height:1.9; font-size:0.97rem; margin-bottom:28px;">Ketika kami merancang PinkPreneur Hub sebagai representasi digital dari kampus kami, memilih pink sebagai warna primer adalah keputusan yang natural sekaligus strategis. Ini adalah cara kami <em>memberikan penghormatan kepada almamater</em> sekaligus membangun identitas visual yang berbeda dan mudah diingat di tengah pasar digital Jambi.</p>
+
+        <div class="swatches">
+            <div class="swatch">
+                <div class="swatch-box" style="background:#ff66a0;"></div>
+                <span class="swatch-name">Pink Primary</span>
+                <span class="swatch-hex">#ff66a0</span>
+            </div>
+            <div class="swatch">
+                <div class="swatch-box" style="background:#ff3d87;"></div>
+                <span class="swatch-name">Pink Secondary</span>
+                <span class="swatch-hex">#ff3d87</span>
+            </div>
+            <div class="swatch">
+                <div class="swatch-box" style="background:#ff99c3;"></div>
+                <span class="swatch-name">Pink Light</span>
+                <span class="swatch-hex">#ff99c3</span>
+            </div>
+            <div class="swatch">
+                <div class="swatch-box" style="background:#c084fc;"></div>
+                <span class="swatch-name">Accent Purple</span>
+                <span class="swatch-hex">#c084fc</span>
+            </div>
+            <div class="swatch">
+                <div class="swatch-box" style="background:#fbbf24;"></div>
+                <span class="swatch-name">Accent Gold</span>
+                <span class="swatch-hex">#fbbf24</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 6: MISI & PENUTUP -->
+<section style="padding: 0 8% 80px; max-width: 1400px; margin: 0 auto;">
+    <div style="background: linear-gradient(135deg, var(--pink-primary) 0%, #c084fc 100%); border-radius: 28px; padding: 60px 50px; text-align: center; position: relative; overflow: hidden;" class="reveal">
+        <div style="position:absolute;inset:0;background:url(&quot;data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='20' cy='20' r='1.5'/%3E%3C/g%3E%3C/svg%3E&quot;);pointer-events:none;"></div>
+        <div style="position:relative; z-index:1;">
+            <span class="section-eyebrow" style="background:rgba(255,255,255,0.2); border-color:rgba(255,255,255,0.35); color:#fff;">Penutup</span>
+            <h2 style="font-family:'Playfair Display',serif; font-size:2rem; font-weight:800; color:#fff; margin: 16px 0 14px;">"Dari Tugas Kuliah, Menuju Dampak Nyata"</h2>
+            <p style="color:rgba(255,255,255,0.88); font-size:1rem; max-width:580px; margin:0 auto 30px; line-height:1.8;">Kami membuktikan bahwa sebuah tugas akademis bisa menjadi lebih dari sekadar nilai di atas kertas. PinkPreneur Hub adalah bukti bahwa ilmu Teknik Informatika yang kami pelajari di bangku kuliah UNAMA bisa memberikan kontribusi konkret bagi ekosistem UMKM lokal Jambi.</p>
+            <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
+                <a href="layanan.html" class="btn" style="background:#fff; color:var(--pink-primary); font-weight:800;">Lihat Layanan Kami <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="tim.html" class="btn" style="background:rgba(255,255,255,0.15); color:#fff; border:2px solid rgba(255,255,255,0.4);">Kenali Tim Kami <i class="fa-solid fa-users"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<a href="https://wa.me/6289672243234" class="floating-wa" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+<footer>
+    <p>© 2026 <span>PinkPreneur Hub</span> | Muhammad Daffa Lailqodri & Fajar Fadilah Akbar · Teknik Informatika UNAMA Jambi. All Rights Reserved.</p>
+</footer>
+
+<script type="text/javascript">
+function googleTranslateElementInit() {
+    new google.translate.TranslateElement({
+        pageLanguage: 'id',
+        includedLanguages: 'en,ar,zh-CN,ja,ko,ms,fr,de,es',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+        autoDisplay: false
+    }, 'google_translate_element');
+}
+</script>
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script src="script.js"></script>
+<script>
+// === About Page: Animated Brand Name Reveal ===
+(function() {
+    const bigName = document.getElementById('big-brand-name');
+    const breakdown = document.getElementById('name-breakdown');
+    const nameDesc = document.getElementById('name-desc');
+    const headerLogo = document.getElementById('header-logo');
+    const headerBrandName = document.getElementById('header-brand-name');
+
+    if (!bigName || !breakdown) return;
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                // Hide header brand name briefly, animate big name
+                if (headerBrandName) {
+                    headerBrandName.style.transition = 'opacity 0.4s ease';
+                    headerBrandName.style.opacity = '0';
+                }
+
+                // Trigger big name animation with delay
+                setTimeout(() => {
+                    bigName.classList.add('revealed');
+                }, 200);
+
+                setTimeout(() => {
+                    breakdown.classList.add('revealed');
+                }, 550);
+
+                setTimeout(() => {
+                    if (nameDesc) nameDesc.classList.add('revealed');
+                }, 900);
+
+                // Restore header name after animations
+                setTimeout(() => {
+                    if (headerBrandName) headerBrandName.style.opacity = '1';
+                }, 3500);
+
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.3 });
+
+    observer.observe(bigName);
+})();
+</script>
+</body>
+</html>

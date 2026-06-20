@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hubungi Kami - PinkPreneur Hub</title>
+    <link rel="shortcut icon" href="gmb/favicon.ico.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<div id="page-loader">
+    <div class="loader-ring"></div>
+    <div class="loader-logo">PinkPreneur Hub</div>
+</div>
+<canvas id="particle-canvas"></canvas>
+<div class="cursor-glow"></div>
+<button id="back-to-top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<header>
+    <div class="logo">
+        <img src="gmb/logo.png.png" alt="Logo" class="nav-logo">
+        <h2>PinkPreneur <span>Hub</span></h2>
+    </div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="layanan.html">Layanan</a>
+        <a href="portofolia.html">Portofolio</a>
+        <a href="tim.html">Tim Kami</a>
+        <a href="kontak.html" class="active">Kontak</a>
+        <div class="translate-wrapper">
+            <button id="translate-btn" class="toggle-btn" title="Ubah Bahasa"><i class="fa-solid fa-language"></i></button>
+            <div id="translate-dropdown" class="translate-dropdown">
+                <div id="google_translate_element"></div>
+            </div>
+        </div>
+        <button id="dark-mode-toggle" class="toggle-btn"><i class="fa-solid fa-moon"></i></button>
+    </nav>
+</header>
+
+<section class="page-header">
+    <span class="section-eyebrow">Mulai Kolaborasi</span>
+    <h1 class="gradient-text">Hubungi Kami</h1>
+    <p>Ada proyek di kepala? Ceritakan pada kami — konsultasi pertama gratis, tanpa komitmen.</p>
+</section>
+
+<!-- QUICK CTA ROW -->
+<section style="padding: 0 8% 20px 8% !important; max-width:1400px; margin:0 auto;">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px;" class="reveal">
+        <a href="https://wa.me/6289672243234" target="_blank" style="background: linear-gradient(135deg,#25d366,#128c7e); color:#fff; padding:18px 24px; border-radius:16px; text-decoration:none; display:flex; align-items:center; gap:12px; font-weight:700; transition: transform 0.2s ease, box-shadow 0.2s ease; box-shadow:0 6px 20px rgba(37,211,102,0.3);" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+            <i class="fa-brands fa-whatsapp" style="font-size:1.5rem;"></i>
+            <div><div style="font-size:0.75rem; opacity:0.85;">Chat Langsung</div>WhatsApp</div>
+        </a>
+        <a href="mailto:admin@pinkpreneurhub.com" style="background:var(--bg-white); color:var(--text-main); padding:18px 24px; border-radius:16px; text-decoration:none; display:flex; align-items:center; gap:12px; font-weight:700; transition: transform 0.2s ease; border:1px solid rgba(255,102,160,0.15); box-shadow:var(--shadow-soft);" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+            <i class="fa-solid fa-envelope" style="font-size:1.5rem; color:var(--pink-primary);"></i>
+            <div><div style="font-size:0.75rem; color:var(--text-muted);">Kirim Email</div>admin@pinkpreneurhub.com</div>
+        </a>
+        <div style="background:var(--bg-white); padding:18px 24px; border-radius:16px; display:flex; align-items:center; gap:12px; border:1px solid rgba(255,102,160,0.15); box-shadow:var(--shadow-soft);">
+            <i class="fa-solid fa-clock" style="font-size:1.5rem; color:var(--pink-primary);"></i>
+            <div><div style="font-size:0.75rem; color:var(--text-muted);">Jam Operasional</div><strong>Senin–Sabtu, 08.00–20.00</strong></div>
+        </div>
+    </div>
+</section>
+
+<!-- FORM & INFO -->
+<section class="contact-wrapper">
+    <div class="contact-form-container reveal">
+        <h3>Kirim Pesan Proyek</h3>
+        <p class="form-desc">Isi formulir di bawah ini. Kami akan merespons dalam 1×24 jam kerja.</p>
+        <form id="submit-to-google-sheet">
+            <div class="input-group">
+                <label>Nama Lengkap / Nama Usaha</label>
+                <input type="text" name="Nama" required placeholder="cth: Kue Tradisional Bu Sari">
+            </div>
+            <div class="input-group">
+                <label>Email Aktif</label>
+                <input type="email" name="Email" required placeholder="cth: usaha@gmail.com">
+            </div>
+            <div class="input-group">
+                <label>Nomor WhatsApp</label>
+                <input type="tel" name="WhatsApp" placeholder="cth: 0812-xxxx-xxxx">
+            </div>
+            <div class="input-group">
+                <label>Layanan yang Diinginkan</label>
+                <select name="Layanan">
+                    <option value="">-- Pilih Layanan --</option>
+                    <option value="Website Profil UMKM">Website Profil UMKM (Rp 500.000)</option>
+                    <option value="Identity Logo Branding">Identity & Logo Branding (Rp 150.000)</option>
+                    <option value="Social Media Feed">Social Media Feed (Rp 200.000)</option>
+                    <option value="Paket Bundling">Paket Bundling (Diskusi Harga)</option>
+                    <option value="Konsultasi Gratis">Konsultasi Gratis Dulu</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Ceritakan Kebutuhan Bisnis Kamu</label>
+                <textarea name="Pesan" required placeholder="Jelaskan bisnis kamu, kebutuhan spesifik, dan referensi desain yang kamu suka (jika ada)..."></textarea>
+            </div>
+            <button type="submit" class="btn-submit" id="btn-text">
+                Kirim Pesan <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </form>
+    </div>
+
+    <div class="reveal reveal-delay-2">
+        <div class="info-box">
+            <h4>Informasi Kontak</h4>
+            <div class="info-item">
+                <div class="info-item-icon"><i class="fa-solid fa-location-dot"></i></div>
+                <div class="info-item-text">
+                    <strong>Alamat</strong>
+                    <span>Jl. Jend. Sudirman No.100, Jambi<br>(Kampus Universitas Dinamika Bangsa)</span>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-item-icon"><i class="fa-solid fa-envelope"></i></div>
+                <div class="info-item-text">
+                    <strong>Email</strong>
+                    <span>admin@pinkpreneurhub.com</span>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-item-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                <div class="info-item-text">
+                    <strong>WhatsApp</strong>
+                    <span>+62 896-7224-3234</span>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-item-icon"><i class="fa-brands fa-instagram"></i></div>
+                <div class="info-item-text">
+                    <strong>Instagram</strong>
+                    <span>@pinkpreneurhub</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h4>Waktu Respons</h4>
+            <div class="info-item">
+                <div class="info-item-icon" style="background:rgba(34,197,94,0.1); color:#16a34a;"><i class="fa-solid fa-bolt"></i></div>
+                <div class="info-item-text">
+                    <strong>WhatsApp</strong>
+                    <span>Respons dalam 1–3 jam</span>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-item-icon"><i class="fa-solid fa-envelope"></i></div>
+                <div class="info-item-text">
+                    <strong>Email / Formulir</strong>
+                    <span>Maksimal 1×24 jam kerja</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="map-holder">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.8527263593026!2d103.6231940733857!3d-1.6047530363248386!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e2588a443906a5f%3A0x673998246da67b2d!2sUniversitas%20Dinamika%20Bangsa!5e0!3m2!1sid!2sid!4v1710000000000!5m2!1sid!2sid"
+                width="100%" height="220" style="border:0; border-radius:16px; display:block;"
+                allowfullscreen="" loading="lazy">
+            </iframe>
+        </div>
+    </div>
+</section>
+
+<a href="https://wa.me/6289672243234" class="floating-wa" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+<footer>
+    <p>© 2026 <span>PinkPreneur Hub</span> | Muhammad Daffa Lailqodri & Fajar Fadilah Akbar. All Rights Reserved.</p>
+</footer>
+<script type="text/javascript">
+function googleTranslateElementInit() {
+    new google.translate.TranslateElement({ pageLanguage: "id", includedLanguages: "en,ar,zh-CN,ja,ko,ms,fr,de,es", layout: google.translate.TranslateElement.InlineLayout.SIMPLE, autoDisplay: false }, "google_translate_element");
+}
+</script>
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tim Kami - PinkPreneur Hub</title>
+    <link rel="shortcut icon" href="gmb/favicon.ico.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<div id="page-loader">
+    <div class="loader-ring"></div>
+    <div class="loader-logo">PinkPreneur Hub</div>
+</div>
+<canvas id="particle-canvas"></canvas>
+<div class="cursor-glow"></div>
+<button id="back-to-top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<header>
+    <div class="logo">
+        <img src="gmb/logo.png.png" alt="Logo" class="nav-logo">
+        <h2>PinkPreneur <span>Hub</span></h2>
+    </div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="layanan.html">Layanan</a>
+        <a href="portofolia.html">Portofolio</a>
+        <a href="tim.html" class="active">Tim Kami</a>
+        <a href="kontak.html">Kontak</a>
+        <div class="translate-wrapper">
+            <button id="translate-btn" class="toggle-btn" title="Ubah Bahasa"><i class="fa-solid fa-language"></i></button>
+            <div id="translate-dropdown" class="translate-dropdown">
+                <div id="google_translate_element"></div>
+            </div>
+        </div>
+        <button id="dark-mode-toggle" class="toggle-btn"><i class="fa-solid fa-moon"></i></button>
+    </nav>
+</header>
+
+<section class="page-header">
+    <span class="section-eyebrow">Orang-orang di Balik Layar</span>
+    <h1 class="gradient-text">Tim Pengembang</h1>
+    <p>Mahasiswa Teknik Informatika UNAMA yang bersemangat membangun ekosistem digital lokal Jambi.</p>
+</section>
+
+<!-- TEAM CARDS -->
+<section class="team-container" style="padding-top: 20px !important;">
+    <div class="team-card reveal reveal-delay-1">
+        <div class="member-img-box">
+            <img src="gmb/anggota 1.jpeg" alt="Muhammad Daffa Lailqodri">
+        </div>
+        <h3>Muhammad Daffa Lailqodri</h3>
+        <span class="role">Project Manager & Lead Developer</span>
+        <p>NIM: 8020240239<br>Teknik Informatika · UNAMA Jambi</p>
+        <div class="team-skills">
+            <span class="team-skill-tag">HTML/CSS</span>
+            <span class="team-skill-tag">JavaScript</span>
+            <span class="team-skill-tag">Project Management</span>
+            <span class="team-skill-tag">UI Design</span>
+        </div>
+    </div>
+
+    <div class="team-card reveal reveal-delay-2">
+        <div class="member-img-box">
+            <img src="gmb/anggota 2.jpeg" alt="Fajar Fadilah Akbar">
+        </div>
+        <h3>Fajar Fadilah Akbar</h3>
+        <span class="role">UI/UX Designer & Developer</span>
+        <p>NIM: 8020240270<br>Teknik Informatika · UNAMA Jambi</p>
+        <div class="team-skills">
+            <span class="team-skill-tag">Figma</span>
+            <span class="team-skill-tag">Adobe Illustrator</span>
+            <span class="team-skill-tag">Branding</span>
+            <span class="team-skill-tag">Social Media</span>
+        </div>
+    </div>
+</section>
+
+<!-- ROLE DESCRIPTIONS -->
+<section style="padding: 40px 8% 60px 8% !important; max-width:1400px; margin:0 auto;">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px;" class="reveal">
+        <div style="background:var(--bg-white); padding:32px; border-radius:20px; box-shadow:var(--shadow-soft); border:1px solid rgba(255,102,160,0.08);">
+            <i class="fa-solid fa-diagram-project" style="color:var(--pink-primary); font-size:1.6rem; margin-bottom:14px; display:block;"></i>
+            <h4 style="font-weight:800; margin-bottom:10px; font-family:'Playfair Display',serif;">Project Manager</h4>
+            <p style="color:var(--text-muted); font-size:0.9rem; line-height:1.75;">Bertanggung jawab atas perencanaan timeline, koordinasi tim, komunikasi dengan klien, dan memastikan setiap proyek terselesaikan tepat waktu dengan kualitas terbaik.</p>
+        </div>
+        <div style="background:var(--bg-white); padding:32px; border-radius:20px; box-shadow:var(--shadow-soft); border:1px solid rgba(255,102,160,0.08);">
+            <i class="fa-solid fa-code" style="color:var(--pink-primary); font-size:1.6rem; margin-bottom:14px; display:block;"></i>
+            <h4 style="font-weight:800; margin-bottom:10px; font-family:'Playfair Display',serif;">Lead Developer</h4>
+            <p style="color:var(--text-muted); font-size:0.9rem; line-height:1.75;">Memimpin pengembangan kode program fungsional, memastikan website responsif, cepat, dan mengikuti standar web terkini. Bertanggung jawab atas arsitektur teknis setiap proyek.</p>
+        </div>
+        <div style="background:var(--bg-white); padding:32px; border-radius:20px; box-shadow:var(--shadow-soft); border:1px solid rgba(255,102,160,0.08);">
+            <i class="fa-solid fa-pen-ruler" style="color:var(--pink-primary); font-size:1.6rem; margin-bottom:14px; display:block;"></i>
+            <h4 style="font-weight:800; margin-bottom:10px; font-family:'Playfair Display',serif;">UI/UX Designer</h4>
+            <p style="color:var(--text-muted); font-size:0.9rem; line-height:1.75;">Merancang wireframe, mockup, dan prototipe antarmuka yang intuitif dan estetik. Memastikan pengalaman pengguna yang menyenangkan di setiap touchpoint digital.</p>
+        </div>
+    </div>
+</section>
+
+<!-- VISION MISSION -->
+<section style="padding: 0 8% 80px 8% !important; max-width:1400px; margin:0 auto;">
+    <div class="about-container reveal" style="background: linear-gradient(135deg, rgba(255,102,160,0.06), rgba(192,132,252,0.06)); border-left: 5px solid var(--pink-primary); text-align: left; border-radius:24px;">
+        <span class="section-eyebrow">Misi Kami</span>
+        <h3 style="text-align:left; margin-top:12px;">Sinergi Ilmu & Dampak Nyata</h3>
+        <p style="font-style: italic; line-height: 1.9; margin-top: 16px; text-align:left;">
+            "Sebagai mahasiswa Teknik Informatika di Universitas Dinamika Bangsa, kami berkomitmen bukan sekadar menyelesaikan tugas kuliah pemrograman web — melainkan mengaplikasikan baris kode secara nyata guna memberikan kontribusi akselerasi ekonomi digital yang berkelanjutan bagi UMKM Jambi. Setiap proyek adalah bukti bahwa ilmu yang dipelajari di bangku kuliah bisa menjadi solusi konkret bagi masyarakat sekitar."
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:16px; margin-top:28px;">
+            <div style="display:flex; align-items:center; gap:8px; background:rgba(255,102,160,0.1); padding:8px 16px; border-radius:50px; font-size:0.85rem; font-weight:700; color:var(--pink-dark);">
+                <i class="fa-solid fa-graduation-cap"></i> UNAMA Jambi
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; background:rgba(255,102,160,0.1); padding:8px 16px; border-radius:50px; font-size:0.85rem; font-weight:700; color:var(--pink-dark);">
+                <i class="fa-solid fa-microchip"></i> Teknik Informatika
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; background:rgba(255,102,160,0.1); padding:8px 16px; border-radius:50px; font-size:0.85rem; font-weight:700; color:var(--pink-dark);">
+                <i class="fa-solid fa-location-dot"></i> Jambi, Indonesia
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; background:rgba(255,102,160,0.1); padding:8px 16px; border-radius:50px; font-size:0.85rem; font-weight:700; color:var(--pink-dark);">
+                <i class="fa-solid fa-calendar"></i> Est. 2026
+            </div>
+        </div>
+    </div>
+</section>
+
+<a href="https://wa.me/6289672243234" class="floating-wa" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+<footer>
+    <p>© 2026 <span>PinkPreneur Hub</span> | Muhammad Daffa Lailqodri & Fajar Fadilah Akbar. All Rights Reserved.</p>
+</footer>
+<script type="text/javascript">
+function googleTranslateElementInit() {
+    new google.translate.TranslateElement({ pageLanguage: "id", includedLanguages: "en,ar,zh-CN,ja,ko,ms,fr,de,es", layout: google.translate.TranslateElement.InlineLayout.SIMPLE, autoDisplay: false }, "google_translate_element");
+}
+</script>
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script src="script.js"></script>
+</body>
+</html>

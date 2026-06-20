@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layanan - PinkPreneur Hub</title>
+    <link rel="shortcut icon" href="gmb/favicon.ico.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<div id="page-loader">
+    <div class="loader-ring"></div>
+    <div class="loader-logo">PinkPreneur Hub</div>
+</div>
+<canvas id="particle-canvas"></canvas>
+<div class="cursor-glow"></div>
+<button id="back-to-top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<header>
+    <div class="logo">
+        <img src="gmb/logo.png.png" alt="Logo" class="nav-logo">
+        <h2>PinkPreneur <span>Hub</span></h2>
+    </div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="layanan.html" class="active">Layanan</a>
+        <a href="portofolia.html">Portofolio</a>
+        <a href="tim.html">Tim Kami</a>
+        <a href="kontak.html">Kontak</a>
+        <div class="translate-wrapper">
+            <button id="translate-btn" class="toggle-btn" title="Ubah Bahasa"><i class="fa-solid fa-language"></i></button>
+            <div id="translate-dropdown" class="translate-dropdown">
+                <div id="google_translate_element"></div>
+            </div>
+        </div>
+        <button id="dark-mode-toggle" class="toggle-btn"><i class="fa-solid fa-moon"></i></button>
+    </nav>
+</header>
+
+<section class="page-header">
+    <span class="section-eyebrow">Apa yang Kami Tawarkan</span>
+    <h1 class="gradient-text">Layanan & Solusi Digital</h1>
+    <p>Paket premium dengan harga bersahabat — dirancang khusus untuk skala UMKM.</p>
+</section>
+
+<!-- SERVICE CARDS -->
+<section class="services-container">
+    <div class="service-card-premium reveal reveal-delay-1">
+        <div class="icon-box"><i class="fa-solid fa-palette"></i></div>
+        <h3>Identity & Logo Branding</h3>
+        <p>Identitas visual yang kuat dan berkarakter untuk membangun kepercayaan pasar terhadap bisnis kamu.</p>
+        <ul class="service-features">
+            <li><i class="fa-solid fa-check"></i> Desain logo primer + alternatif</li>
+            <li><i class="fa-solid fa-check"></i> Kartu nama digital & cetak</li>
+            <li><i class="fa-solid fa-check"></i> Panduan warna & tipografi brand</li>
+            <li><i class="fa-solid fa-check"></i> File sumber (AI, PNG, SVG)</li>
+            <li><i class="fa-solid fa-check"></i> 3x revisi gratis</li>
+        </ul>
+        <div class="price">Rp 150.000 <sub>/ paket</sub></div>
+        <a href="kontak.html" class="btn-card">Pesan Sekarang →</a>
+    </div>
+    <div class="service-card-premium featured reveal reveal-delay-2">
+        <div class="badge-featured">⭐ Terpopuler</div>
+        <div class="icon-box"><i class="fa-solid fa-code"></i></div>
+        <h3>Website Profil UMKM</h3>
+        <p>Website responsif, modern, dan SEO-friendly untuk menampilkan profil bisnis kamu secara profesional.</p>
+        <ul class="service-features">
+            <li><i class="fa-solid fa-check"></i> 5 halaman lengkap (HTML/CSS/JS)</li>
+            <li><i class="fa-solid fa-check"></i> Desain responsif (mobile-first)</li>
+            <li><i class="fa-solid fa-check"></i> Form kontak terintegrasi</li>
+            <li><i class="fa-solid fa-check"></i> Dark mode otomatis</li>
+            <li><i class="fa-solid fa-check"></i> Google Maps integrasi</li>
+            <li><i class="fa-solid fa-check"></i> Revisi bebas selama pengerjaan</li>
+        </ul>
+        <div class="price">Rp 500.000 <sub>/ paket</sub></div>
+        <a href="kontak.html" class="btn-card">Pesan Sekarang →</a>
+    </div>
+    <div class="service-card-premium reveal reveal-delay-3">
+        <div class="icon-box"><i class="fa-solid fa-hashtag"></i></div>
+        <h3>Social Media Feed</h3>
+        <p>Konten media sosial estetik yang meningkatkan engagement dan memperluas jangkauan pasar bisnis kamu.</p>
+        <ul class="service-features">
+            <li><i class="fa-solid fa-check"></i> 9 desain konten Instagram</li>
+            <li><i class="fa-solid fa-check"></i> Caption copy-ready tiap konten</li>
+            <li><i class="fa-solid fa-check"></i> Riset hashtag populer</li>
+            <li><i class="fa-solid fa-check"></i> Template story bonus (3 pcs)</li>
+            <li><i class="fa-solid fa-check"></i> File PNG siap posting</li>
+        </ul>
+        <div class="price">Rp 200.000 <sub>/ paket</sub></div>
+        <a href="kontak.html" class="btn-card">Pesan Sekarang →</a>
+    </div>
+</section>
+
+<!-- ADD-ON SERVICES -->
+<section style="padding: 0 8% 60px 8% !important; max-width: 1400px; margin: 0 auto;">
+    <div style="background: linear-gradient(135deg, rgba(255,102,160,0.06), rgba(192,132,252,0.06)); border: 1px solid rgba(255,102,160,0.15); border-radius: 24px; padding: 44px; text-align: center;" class="reveal">
+        <span class="section-eyebrow">Layanan Tambahan</span>
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.7rem; font-weight:800; margin: 12px 0 8px;">Add-On yang Bisa Dikombinasikan</h3>
+        <p style="color:var(--text-muted); margin-bottom: 32px;">Tingkatkan paket utama kamu dengan layanan tambahan pilihan.</p>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px; text-align:left;">
+            <div style="background:var(--bg-white); padding:22px; border-radius:16px; border:1px solid rgba(255,102,160,0.1);">
+                <i class="fa-solid fa-magnifying-glass-chart" style="color:var(--pink-primary); font-size:1.4rem; margin-bottom:10px; display:block;"></i>
+                <strong style="display:block; margin-bottom:6px; font-size:0.92rem;">Optimasi SEO Basic</strong>
+                <span style="color:var(--pink-primary); font-weight:800; font-size:1.1rem;">+ Rp 75.000</span>
+            </div>
+            <div style="background:var(--bg-white); padding:22px; border-radius:16px; border:1px solid rgba(255,102,160,0.1);">
+                <i class="fa-solid fa-gauge-high" style="color:var(--pink-primary); font-size:1.4rem; margin-bottom:10px; display:block;"></i>
+                <strong style="display:block; margin-bottom:6px; font-size:0.92rem;">Optimasi Performa Web</strong>
+                <span style="color:var(--pink-primary); font-weight:800; font-size:1.1rem;">+ Rp 50.000</span>
+            </div>
+            <div style="background:var(--bg-white); padding:22px; border-radius:16px; border:1px solid rgba(255,102,160,0.1);">
+                <i class="fa-solid fa-envelope" style="color:var(--pink-primary); font-size:1.4rem; margin-bottom:10px; display:block;"></i>
+                <strong style="display:block; margin-bottom:6px; font-size:0.92rem;">Email Bisnis Profesional</strong>
+                <span style="color:var(--pink-primary); font-weight:800; font-size:1.1rem;">+ Rp 100.000</span>
+            </div>
+            <div style="background:var(--bg-white); padding:22px; border-radius:16px; border:1px solid rgba(255,102,160,0.1);">
+                <i class="fa-solid fa-camera" style="color:var(--pink-primary); font-size:1.4rem; margin-bottom:10px; display:block;"></i>
+                <strong style="display:block; margin-bottom:6px; font-size:0.92rem;">Foto Produk Editing</strong>
+                <span style="color:var(--pink-primary); font-weight:800; font-size:1.1rem;">+ Rp 80.000</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BENEFITS -->
+<section style="padding: 0 8% 80px 8% !important; max-width: 1400px; margin: 0 auto;">
+    <div class="about-container reveal" style="text-align:left; padding: 50px;">
+        <span class="section-eyebrow">Keunggulan Kami</span>
+        <h3>Mengapa Memilih PinkPreneur Hub?</h3>
+        <p style="margin-bottom: 32px;">Keunggulan operasional yang menjamin kenyamanan kolaborasi jangka panjang bersama kami.</p>
+        <div class="workflow-grid" style="margin-top: 10px;">
+            <div class="benefit-item">
+                <div class="benefit-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                <h4>Biaya Transparan</h4>
+                <p>Tarif jelas di awal, tanpa biaya tersembunyi. Skema DP 50% memberikan keamanan bagi kedua belah pihak.</p>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon"><i class="fa-solid fa-bolt"></i></div>
+                <h4>Pengerjaan Terstruktur</h4>
+                <p>Timeline proyek disusun rapi dengan milestone yang jelas sehingga kamu selalu tahu perkembangan proyek.</p>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon"><i class="fa-solid fa-headset"></i></div>
+                <h4>Support Pasca-Selesai</h4>
+                <p>Garansi dukungan teknis 14 hari setelah serah terima. Kami tidak hilang setelah proyek berakhir.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<a href="https://wa.me/6289672243234" class="floating-wa" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+<footer>
+    <p>© 2026 <span>PinkPreneur Hub</span> | Muhammad Daffa Lailqodri & Fajar Fadilah Akbar. All Rights Reserved.</p>
+</footer>
+<script type="text/javascript">
+function googleTranslateElementInit() {
+    new google.translate.TranslateElement({ pageLanguage: "id", includedLanguages: "en,ar,zh-CN,ja,ko,ms,fr,de,es", layout: google.translate.TranslateElement.InlineLayout.SIMPLE, autoDisplay: false }, "google_translate_element");
+}
+</script>
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script src="script.js"></script>
+</body>
+</html>

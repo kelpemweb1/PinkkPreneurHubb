@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PinkPreneur Hub - Solusi Digital UMKM Jambi</title>
+    <meta name="description" content="Digital agency mahasiswa UNAMA, spesialis website, branding, desain grafis, dan media sosial untuk UMKM Jambi.">
+    <link rel="shortcut icon" href="gmb/favicon.ico.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<div id="page-loader">
+    <div class="loader-ring"></div>
+    <div class="loader-logo">PinkPreneur Hub</div>
+</div>
+
+<canvas id="particle-canvas"></canvas>
+
+<div class="cursor-glow"></div>
+
+<button id="back-to-top" title="Kembali ke atas"><i class="fa-solid fa-arrow-up"></i></button>
+
+<header>
+    <div class="logo">
+        <img src="gmb/logo.png.png" alt="Logo PinkPreneur" class="nav-logo">
+        <h2>PinkPreneur <span>Hub</span></h2>
+    </div>
+    <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html">About</a>
+        <a href="layanan.html">Layanan</a>
+        <a href="portofolia.html">Portofolio</a>
+        <a href="tim.html">Tim Kami</a>
+        <a href="kontak.html">Kontak</a>
+        <div class="translate-wrapper">
+            <button id="translate-btn" class="toggle-btn" title="Ubah Bahasa"><i class="fa-solid fa-language"></i></button>
+            <div id="translate-dropdown" class="translate-dropdown">
+                <div id="google_translate_element"></div>
+            </div>
+        </div>
+        <button id="dark-mode-toggle" class="toggle-btn"><i class="fa-solid fa-moon"></i></button>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+    <div class="hero-content">
+        <span class="badge">Digital Agency Mahasiswa UNAMA · Jambi</span>
+        <h1 class="gradient-text">Membangun UMKM Digital<br>Bersama Kreativitas Muda</h1>
+        <p>Solusi pembuatan website, branding logo, desain grafis, dan manajemen media sosial profesional khusus untuk pelaku usaha mikro di Jambi — terjangkau, cepat, dan estetik.</p>
+        <div class="hero-buttons">
+            <a href="layanan.html" class="btn btn-primary">Lihat Layanan Kami <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="kontak.html" class="btn btn-secondary">Konsultasi Gratis</a>
+        </div>
+        <div class="hero-float-badges">
+            <div class="float-badge interactive-badge" data-panel="revisi">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Garansi Revisi Tanpa Batas</span>
+                <i class="fa-solid fa-chevron-right badge-arrow"></i>
+            </div>
+            <div class="float-badge interactive-badge" data-panel="pengerjaan">
+                <i class="fa-solid fa-bolt"></i>
+                <span>Pengerjaan 5-10 Hari Kerja</span>
+                <i class="fa-solid fa-chevron-right badge-arrow"></i>
+            </div>
+            <div class="float-badge interactive-badge" data-panel="umkm">
+                <i class="fa-solid fa-star"></i>
+                <span>50+ UMKM Puas</span>
+                <i class="fa-solid fa-chevron-right badge-arrow"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- INFO PANEL OVERLAY -->
+<div id="info-panel-overlay" class="info-panel-overlay">
+    <!-- PANEL: GARANSI REVISI -->
+    <div id="panel-revisi" class="info-panel">
+        <button class="panel-close"><i class="fa-solid fa-xmark"></i></button>
+        <div class="panel-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <span class="section-eyebrow">Jaminan Kualitas</span>
+        <h2>Garansi Revisi Tanpa Batas</h2>
+        <p class="panel-lead">Kami percaya bahwa hasil kerja terbaik lahir dari kolaborasi iteratif yang jujur — bukan dari sekali kirim, sekali terima.</p>
+        <div class="panel-features-grid">
+            <div class="panel-feat">
+                <i class="fa-solid fa-rotate-right"></i>
+                <div>
+                    <strong>Revisi Selama Pengerjaan</strong>
+                    <span>Kamu bebas meminta perubahan desain, konten, warna, layout, atau fitur kapan saja selama proyek masih aktif berjalan.</span>
+                </div>
+            </div>
+            <div class="panel-feat">
+                <i class="fa-solid fa-comment-dots"></i>
+                <div>
+                    <strong>Komunikasi Real-Time</strong>
+                    <span>Setiap feedback direspons via grup WhatsApp dalam waktu 1–3 jam. Tidak ada pesan yang kami biarkan menggantung.</span>
+                </div>
+            </div>
+            <div class="panel-feat">
+                <i class="fa-solid fa-wrench"></i>
+                <div>
+                    <strong>Dukungan 14 Hari Pasca-Selesai</strong>
+                    <span>Setelah serah terima, kami tetap standby selama 14 hari untuk perbaikan bug, penyesuaian konten, atau pertanyaan teknis apa pun.</span>
+                </div>
+            </div>
+            <div class="panel-feat">
+                <i class="fa-solid fa-file-circle-check"></i>
+                <div>
+                    <strong>Transparansi Progres</strong>
+                    <span>Setiap milestone diselesaikan dengan laporan singkat. Kamu selalu tahu proyek sedang di tahap mana dan kapan selesai.</span>
+                </div>
+            </div>
+        </div>
+        <div class="panel-cta">
+            <a href="kontak.html" class="btn btn-primary">Mulai Proyek Sekarang <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </div>
+
+    <!-- PANEL: PENGERJAAN 5-10 HARI -->
+    <div id="panel-pengerjaan" class="info-panel">
+        <button class="panel-close"><i class="fa-solid fa-xmark"></i></button>
+        <div class="panel-icon"><i class="fa-solid fa-bolt"></i></div>
+        <span class="section-eyebrow">Alur Kerja Terstruktur</span>
+        <h2>Selesai dalam 5–10 Hari Kerja</h2>
+        <p class="panel-lead">Bukan sekadar cepat — tapi terstruktur. Setiap hari kerja punya target yang jelas agar proyek tidak molor dan hasilnya tetap optimal.</p>
+        <div class="flow-timeline">
+            <div class="timeline-item">
+                <div class="tl-day">H+1</div>
+                <div class="tl-body">
+                    <strong>Briefing & Pengumpulan Aset</strong>
+                    <span>Diskusi kebutuhan, kumpulkan logo, foto produk, teks, dan referensi desain dari klien.</span>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="tl-day">H+2</div>
+                <div class="tl-body">
+                    <strong>Wireframe & Mood Board</strong>
+                    <span>Rancangan kerangka halaman (wireframe) dan palet warna brand dikirimkan untuk persetujuan awal.</span>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="tl-day">H+3–6</div>
+                <div class="tl-body">
+                    <strong>Pengembangan Penuh</strong>
+                    <span>Coding HTML/CSS/JS dilaksanakan. Update progres dikirim setiap hari via grup proyek.</span>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="tl-day">H+7–8</div>
+                <div class="tl-body">
+                    <strong>Revisi & Quality Check</strong>
+                    <span>Uji responsivitas di semua perangkat. Implementasi feedback klien dari preview pertama.</span>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="tl-day">H+9–10</div>
+                <div class="tl-body">
+                    <strong>Finalisasi & Serah Terima</strong>
+                    <span>Penyerahan file sumber lengkap (HTML, CSS, JS, aset), panduan penggunaan, dan akses hosting.</span>
+                </div>
+            </div>
+        </div>
+        <p class="panel-note"><i class="fa-solid fa-circle-info"></i> Durasi aktual bergantung pada kecepatan pengumpulan aset dari klien. Semakin lengkap materi di awal, semakin cepat kami eksekusi.</p>
+    </div>
+
+    <!-- PANEL: 50+ UMKM PUAS -->
+    <div id="panel-umkm" class="info-panel">
+        <button class="panel-close"><i class="fa-solid fa-xmark"></i></button>
+        <div class="panel-icon"><i class="fa-solid fa-store"></i></div>
+        <span class="section-eyebrow">Kepercayaan Klien</span>
+        <h2>50+ UMKM Jambi Telah Bergabung</h2>
+        <p class="panel-lead">Angka ini bukan sekadar statistik — ini adalah 50+ cerita nyata tentang usaha lokal Jambi yang berhasil naik kelas secara digital.</p>
+        <div class="panel-features-grid">
+            <div class="panel-feat">
+                <i class="fa-solid fa-utensils"></i>
+                <div>
+                    <strong>Kuliner & F&B</strong>
+                    <span>Warung makan, kue tradisional, coffee shop, dan katering lokal Jambi mendapatkan website dan branding profesional.</span>
+                </div>
+            </div>
+            <div class="panel-feat">
+                <i class="fa-solid fa-shirt"></i>
+                <div>
+                    <strong>Fashion & Busana</strong>
+                    <span>Toko hijab, batik Jambi, dan butik lokal kini punya identitas visual konsisten di semua platform digital.</span>
+                </div>
+            </div>
+            <div class="panel-feat">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <div>
+                    <strong>Retail & Oleh-Oleh</strong>
+                    <span>Usaha oleh-oleh khas Jambi memperluas jangkauan pasar lewat katalog digital dan feed media sosial yang estetik.</span>
+                </div>
+            </div>
+            <div class="panel-feat">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <div>
+                    <strong>Kesehatan & Kecantikan</strong>
+                    <span>Klinik kecantikan dan usaha herbal lokal mendapatkan branding terpercaya yang meningkatkan kepercayaan konsumen.</span>
+                </div>
+            </div>
+        </div>
+        <div class="testimonials-mini">
+            <div class="testi-mini-item">
+                <div class="testi-mini-stars">★★★★★</div>
+                <p>"Penjualan meningkat signifikan setelah punya website yang proper!"</p>
+                <strong>— Ibu Wulandari, Kue Tradisional Jambi</strong>
+            </div>
+            <div class="testi-mini-item">
+                <div class="testi-mini-stars">★★★★★</div>
+                <p>"Feed Instagram jadi makin estetik, worth it banget harganya!"</p>
+                <strong>— Rizky Pratama, Angkringan Coffee & Co</strong>
+            </div>
+        </div>
+    </div>
+    </div>
+</section>
+
+<section class="stats reveal">
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-store"></i></div>
+        <h3 class="counter">50+</h3>
+        <p>UMKM Jambi Didampingi</p>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-layer-group"></i></div>
+        <h3 class="counter">120+</h3>
+        <p>Proyek Desain Selesai</p>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-globe"></i></div>
+        <h3 class="counter">35+</h3>
+        <p>Website UMKM Aktif</p>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-face-smile"></i></div>
+        <h3 class="counter">98</h3>
+        <p>% Tingkat Kepuasan Klien</p>
+    </div>
+</section>
+
+<section class="workflow-section">
+    <span class="section-eyebrow">Cara Kerja Kami</span>
+    <h2 class="section-title reveal">Alur Transformasi Digital</h2>
+    <p class="section-subtitle reveal">Proses mudah, transparan, dan terstruktur — dari ide hingga product siap pakai.</p>
+    <div class="workflow-grid">
+        <div class="flow-card reveal reveal-delay-1">
+            <div class="flow-num">01</div>
+            <i class="fa-solid fa-comments flow-icon"></i>
+            <h4>Konsultasi Ide</h4>
+            <p>Diskusi mendalam via WhatsApp atau meeting untuk memahami kendala bisnis, segmen target, dan kebutuhan platform digital yang paling tepat bagi usaha kamu.</p>
+        </div>
+        <div class="flow-card reveal reveal-delay-2">
+            <div class="flow-num">02</div>
+            <i class="fa-solid fa-compass-drafting flow-icon"></i>
+            <h4>Eksekusi & Pengembangan</h4>
+            <p>Tim kami merancang kode program fungsional dan aset visual kreativ secara detail. Progress proyek bisa kamu pantau secara real-time lewat grup komunikasi kami.</p>
+        </div>
+        <div class="flow-card reveal reveal-delay-3">
+            <div class="flow-num">03</div>
+            <i class="fa-solid fa-file-pen flow-icon"></i>
+            <h4>Review, Revisi & Serah Terima</h4>
+            <p>Penyelarasan hasil akhir bersama kamu secara iteratif hingga sempurna. Termasuk serah terima file sumber, panduan penggunaan, dan dukungan teknis pasca-selesai.</p>
+        </div>
+    </div>
+</section>
+
+<section class="about-section">
+    <div class="about-container reveal">
+        <span class="section-eyebrow">Tentang Kami</span>
+        <h2>PinkPreneur Hub</h2>
+        <p>Kami adalah UMKM kreatif berbasis digital yang diinisiasi oleh mahasiswa Universitas Dinamika Bangsa (UNAMA) Jambi. Terinspirasi dari almamater kami yang identik dengan warna pink, kami menghadirkan konsep <em>"digital agency mahasiswa"</em> yang berfokus pada misi digitalisasi usaha lokal.</p>
+        <br>
+        <p>Kami mengombinasikan ilmu Teknik Informatika dengan strategi bisnis digital untuk membantu UMKM Jambi <strong>"Naik Kelas"</strong> di era modern — melalui pendekatan visual yang fungsional, interaktif, dan berestetika tinggi. Dengan harga yang ramah kantong UMKM, kami membuktikan bahwa produk digital berkualitas bukan hak eksklusif perusahaan besar.</p>
+    </div>
+</section>
+
+<section class="tech-badge-section reveal">
+    <span class="section-eyebrow">Tools & Teknologi</span>
+    <h3 style="font-family:'Playfair Display',serif; font-size:1.6rem; font-weight:800; margin-top: 10px;">Dibangun dengan Teknologi Terkini</h3>
+    <div class="tech-badges">
+        <div class="tech-badge"><i class="fa-brands fa-html5"></i> HTML5</div>
+        <div class="tech-badge"><i class="fa-brands fa-css3-alt"></i> CSS3</div>
+        <div class="tech-badge"><i class="fa-brands fa-js"></i> JavaScript</div>
+        <div class="tech-badge"><i class="fa-brands fa-figma"></i> Figma</div>
+        <div class="tech-badge"><i class="fa-solid fa-pen-nib"></i> Adobe Illustrator</div>
+        <div class="tech-badge"><i class="fa-brands fa-instagram"></i> Canva Pro</div>
+        <div class="tech-badge"><i class="fa-brands fa-google"></i> Google Workspace</div>
+        <div class="tech-badge"><i class="fa-brands fa-whatsapp"></i> WhatsApp API</div>
+    </div>
+</section>
+
+<section class="testimonials-section">
+    <span class="section-eyebrow">Kata Klien Kami</span>
+    <h2 class="section-title reveal">Mereka Sudah Membuktikan</h2>
+    <p class="section-subtitle reveal">Kepercayaan klien adalah motivasi terbesar kami untuk terus berkembang.</p>
+    <div class="testimonials-grid">
+        <div class="testimonial-card reveal reveal-delay-1">
+            <div class="testimonial-quote">"</div>
+            <div class="testimonial-stars">★★★★★</div>
+            <p>Website usaha kue tradisional saya sekarang tampil keren dan bisa ditemukan di Google! Penjualan meningkat signifikan setelah punya platform digital yang proper. Terima kasih PinkPreneur Hub!</p>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar">IW</div>
+                <div class="testimonial-author-info">
+                    <strong>Ibu Wulandari</strong>
+                    <span>Pemilik Kue Tradisional Jambi</span>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-2">
+            <div class="testimonial-quote">"</div>
+            <div class="testimonial-stars">★★★★★</div>
+            <p>Logo coffee shop saya sekarang terlihat sangat profesional dan berkarakter. Feed Instagram juga makin estetik. Harga sangat worth it untuk kualitas yang diberikan, melebihi ekspektasi!</p>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar">RP</div>
+                <div class="testimonial-author-info">
+                    <strong>Rizky Pratama</strong>
+                    <span>Owner Angkringan Coffee & Co</span>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-3">
+            <div class="testimonial-quote">"</div>
+            <div class="testimonial-stars">★★★★★</div>
+            <p>Prosesnya cepat, komunikatif, dan hasilnya memuaskan banget. Toko hijab saya sekarang punya identitas visual yang konsisten di semua platform. Sangat rekomendasikan untuk UMKM lainnya!</p>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar">NA</div>
+                <div class="testimonial-author-info">
+                    <strong>Nur Azizah</strong>
+                    <span>Owner Hijab Syari Collection</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="faq-section">
+    <span class="section-eyebrow">FAQ</span>
+    <h2 class="section-title reveal">Pertanyaan yang Sering Ditanyakan</h2>
+    <p class="section-subtitle reveal">Kami siap menjawab semua rasa penasaran kamu.</p>
+    <div class="faq-container">
+        <div class="faq-item reveal">
+            <button class="faq-question">Apakah layanan ini ramah untuk pemula di dunia digital? <i class="fa-solid fa-chevron-down"></i></button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">Tentu saja! Kami mendampingi pemilik UMKM dari tingkat dasar, memberikan panduan praktis mengelola dashboard website, hingga tips membaca grafik performa media sosial. Tidak perlu pengalaman teknis sama sekali.</div>
+            </div>
+        </div>
+        <div class="faq-item reveal">
+            <button class="faq-question">Berapa lama estimasi pengerjaan website? <i class="fa-solid fa-chevron-down"></i></button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">Estimasi standar website profil 5 halaman adalah 5–10 hari kerja. Durasi bergantung pada kecepatan pengumpulan materi konten dari klien (foto produk, teks, logo, dll). Proyek yang lebih kompleks akan didiskusikan timeline-nya di awal.</div>
+            </div>
+        </div>
+        <div class="faq-item reveal">
+            <button class="faq-question">Apakah ada garansi revisi setelah proyek selesai? <i class="fa-solid fa-chevron-down"></i></button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">Ya! Kami menyediakan garansi revisi bebas selama masa pengerjaan aktif. Setelah serah terima, kami memberikan dukungan teknis gratis selama 14 hari untuk memastikan semuanya berjalan sempurna.</div>
+            </div>
+        </div>
+        <div class="faq-item reveal">
+            <button class="faq-question">Apakah website yang dibuat sudah mobile-friendly? <i class="fa-solid fa-chevron-down"></i></button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">Absolutely! Semua website yang kami bangun menggunakan pendekatan responsive design, artinya tampilan akan otomatis menyesuaikan diri dengan sempurna di smartphone, tablet, maupun desktop. Ini adalah standar minimum yang kami terapkan.</div>
+            </div>
+        </div>
+        <div class="faq-item reveal">
+            <button class="faq-question">Bagaimana metode pembayaran yang tersedia? <i class="fa-solid fa-chevron-down"></i></button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">Pembayaran dilakukan dengan skema 50% di muka sebagai tanda jadi, dan 50% sisanya setelah proyek selesai dan kamu menyatakan puas. Kami menerima transfer bank, GoPay, OVO, dan DANA untuk kemudahan transaksi.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section style="padding: 0 8% 80px 8% !important; max-width: 1400px; margin: 0 auto;">
+    <div style="background: linear-gradient(135deg, var(--pink-primary) 0%, #c084fc 100%); border-radius: 28px; padding: 60px 50px; text-align: center; position: relative; overflow: hidden;" class="reveal">
+        <div style="position:absolute;inset:0;background:url(&quot;data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='20' cy='20' r='1.5'/%3E%3C/g%3E%3C/svg%3E&quot;);pointer-events:none;"></div>
+        <h2 style="font-family:'Playfair Display',serif; font-size:2.2rem; font-weight:800; color:#fff; margin-bottom:14px; position:relative;">Siap Memulai Transformasi Digital?</h2>
+        <p style="color:rgba(255,255,255,0.85); font-size:1.05rem; margin-bottom:32px; max-width:550px; margin-left:auto; margin-right:auto; position:relative;">Bergabunglah bersama 50+ UMKM Jambi yang sudah berhasil go-digital bersama kami. Konsultasi pertama gratis!</p>
+        <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap; position:relative;">
+            <a href="kontak.html" class="btn" style="background:#fff; color:var(--pink-primary); font-weight:800; box-shadow:0 8px 25px rgba(0,0,0,0.15);">Mulai Sekarang <i class="fa-solid fa-rocket"></i></a>
+            <a href="https://wa.me/6289672243234" class="btn" style="background:rgba(255,255,255,0.15); color:#fff; border:2px solid rgba(255,255,255,0.4);" target="_blank"><i class="fa-brands fa-whatsapp"></i> WhatsApp Kami</a>
+        </div>
+    </div>
+</section>
+
+<a href="https://wa.me/6289672243234" class="floating-wa" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+
+<footer>
+    <p>© 2026 <span>PinkPreneur Hub</span> | Muhammad Daffa Lailqodri & Fajar Fadilah Akbar · Teknik Informatika UNAMA Jambi. All Rights Reserved.</p>
+</footer>
+
+<script type="text/javascript">
+function googleTranslateElementInit() {
+    new google.translate.TranslateElement({
+        pageLanguage: 'id',
+        includedLanguages: 'en,ar,zh-CN,ja,ko,ms,fr,de,es',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+        autoDisplay: false
+    }, 'google_translate_element');
+}
+</script>
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script src="script.js"></script>
+</body>
+</html>

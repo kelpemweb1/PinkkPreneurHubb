@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio - PinkPreneur Hub</title>
+    <link rel="shortcut icon" href="gmb/favicon.ico.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<div id="page-loader">
+    <div class="loader-ring"></div>
+    <div class="loader-logo">PinkPreneur Hub</div>
+</div>
+<canvas id="particle-canvas"></canvas>
+<div class="cursor-glow"></div>
+<button id="back-to-top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<header>
+    <div class="logo">
+        <img src="gmb/logo.png.png" alt="Logo" class="nav-logo">
+        <h2>PinkPreneur <span>Hub</span></h2>
+    </div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="layanan.html">Layanan</a>
+        <a href="portofolia.html" class="active">Portofolio</a>
+        <a href="tim.html">Tim Kami</a>
+        <a href="kontak.html">Kontak</a>
+        <div class="translate-wrapper">
+            <button id="translate-btn" class="toggle-btn" title="Ubah Bahasa"><i class="fa-solid fa-language"></i></button>
+            <div id="translate-dropdown" class="translate-dropdown">
+                <div id="google_translate_element"></div>
+            </div>
+        </div>
+        <button id="dark-mode-toggle" class="toggle-btn"><i class="fa-solid fa-moon"></i></button>
+    </nav>
+</header>
+
+<section class="page-header">
+    <span class="section-eyebrow">Rekam Jejak Kami</span>
+    <h1 class="gradient-text">Karya Terbaik Kami</h1>
+    <p>Proyek digital nyata yang telah kami selesaikan dengan standar industri kreatif profesional.</p>
+</section>
+
+<!-- FILTER BUTTONS -->
+<div class="portfolio-filters">
+    <button class="filter-btn active" data-filter="all">✦ Semua</button>
+    <button class="filter-btn" data-filter="web"><i class="fa-solid fa-globe"></i> Website</button>
+    <button class="filter-btn" data-filter="logo"><i class="fa-solid fa-pen-nib"></i> Branding / Logo</button>
+    <button class="filter-btn" data-filter="sosmed"><i class="fa-brands fa-instagram"></i> Media Sosial</button>
+</div>
+
+<!-- PORTFOLIO GRID -->
+<section class="portfolio-grid" style="padding-top: 0 !important;">
+    <div class="portfolio-item reveal" data-category="web">
+        <img src="gmb/portfo-web.jpg.jpg" alt="Website Kue Tradisional Jambi" onerror="this.parentNode.innerHTML='<div class=\'portfolio-placeholder\'><i class=\'fa-solid fa-globe\'></i></div>'+this.parentNode.innerHTML.replace(this.outerHTML,'')">
+        <div class="overlay">
+            <span class="proj-badge">Web Development</span>
+            <h4>Website Kue Tradisional Jambi</h4>
+            <p>Sistem katalog online responsif untuk memperluas distribusi pasar produk kuliner lokal.</p>
+        </div>
+    </div>
+    <div class="portfolio-item reveal reveal-delay-1" data-category="logo">
+        <img src="gmb/portfo-logo.jpg.jpg" alt="Logo Angkringan Coffee" onerror="this.parentNode.innerHTML='<div class=\'portfolio-placeholder\'><i class=\'fa-solid fa-pen-nib\'></i></div>'+this.parentNode.innerHTML.replace(this.outerHTML,'')">
+        <div class="overlay">
+            <span class="proj-badge">Branding Design</span>
+            <h4>Logo Coffee Shop Angkringan</h4>
+            <p>Identitas visual modern minimalis dengan sentuhan kearifan lokal Jambi yang autentik.</p>
+        </div>
+    </div>
+    <div class="portfolio-item reveal reveal-delay-2" data-category="sosmed">
+        <img src="gmb/portfo-sosmed.jpg.jpg" alt="Feed Instagram Hijab" onerror="this.parentNode.innerHTML='<div class=\'portfolio-placeholder\'><i class=\'fa-brands fa-instagram\'></i></div>'+this.parentNode.innerHTML.replace(this.outerHTML,'')">
+        <div class="overlay">
+            <span class="proj-badge">Social Media</span>
+            <h4>Feed Instagram Hijab Syari</h4>
+            <p>Tata letak feed estetis yang meningkatkan konversi engagement calon pembeli.</p>
+        </div>
+    </div>
+
+    <!-- KOTAK 4: Gambar Toko Online Batik Jambi -->
+    <div class="portfolio-item reveal reveal-delay-1" data-category="web">
+        <img src="gmb/portfo-web2.jpg.jpg" alt="Toko Online Batik Jambi" onerror="this.parentNode.innerHTML='<div class=\'portfolio-placeholder\'><i class=\'fa-solid fa-code\'></i></div>'+this.parentNode.innerHTML.replace(this.outerHTML,'')">
+        <div class="overlay">
+            <span class="proj-badge">Web Development</span>
+            <h4>Toko Online Batik Jambi</h4>
+            <p>Website e-catalog batik dengan galeri produk interaktif dan formulir pemesanan terintegrasi.</p>
+        </div>
+    </div>
+
+    <!-- KOTAK 5: Gambar Brand Identity Warung Makan Padang -->
+    <div class="portfolio-item reveal reveal-delay-2" data-category="logo">
+        <img src="gmb/portfo-logo2.jpg.jpg" alt="Brand Identity Warung Makan Padang" onerror="this.parentNode.innerHTML='<div class=\'portfolio-placeholder\'><i class=\'fa-solid fa-palette\'></i></div>'+this.parentNode.innerHTML.replace(this.outerHTML,'')">
+        <div class="overlay">
+            <span class="proj-badge">Branding Design</span>
+            <h4>Brand Identity Warung Makan Padang</h4>
+            <p>Paket branding lengkap: logo, banner, dan template menu digital untuk rumah makan.</p>
+        </div>
+    </div>
+
+    <!-- KOTAK 6: Gambar Konten Digital Oleh-Oleh Khas Jambi -->
+    <div class="portfolio-item reveal reveal-delay-3" data-category="sosmed">
+        <img src="gmb/portfo-sosmed2.jpg.jpg" alt="Konten Digital Oleh-Oleh Khas Jambi" onerror="this.parentNode.innerHTML='<div class=\'portfolio-placeholder\'><i class=\'fa-brands fa-instagram\'></i></div>'+this.parentNode.innerHTML.replace(this.outerHTML,'')">
+        <div class="overlay">
+            <span class="proj-badge">Social Media</span>
+            <h4>Konten Digital Oleh-Oleh Khas Jambi</h4>
+            <p>Paket konten media sosial 9 post untuk toko oleh-oleh dengan strategi hashtag terkurasi.</p>
+        </div>
+    </div>
+</section>
+
+<!-- STATS BAR -->
+<section style="padding: 20px 8% 80px 8% !important; max-width:1400px; margin:0 auto;">
+    <div style="background: linear-gradient(135deg, var(--pink-primary), #c084fc); border-radius:20px; padding: 36px 44px; display:flex; flex-wrap:wrap; justify-content:space-around; gap:20px; text-align:center;" class="reveal">
+        <div>
+            <div style="font-size:2.2rem; font-weight:900; color:#fff; font-family:'Playfair Display',serif;">35+</div>
+            <div style="color:rgba(255,255,255,0.8); font-size:0.85rem; font-weight:600; text-transform:uppercase; letter-spacing:1px;">Website Aktif</div>
+        </div>
+        <div>
+            <div style="font-size:2.2rem; font-weight:900; color:#fff; font-family:'Playfair Display',serif;">50+</div>
+            <div style="color:rgba(255,255,255,0.8); font-size:0.85rem; font-weight:600; text-transform:uppercase; letter-spacing:1px;">Logo Dibuat</div>
+        </div>
+        <div>
+            <div style="font-size:2.2rem; font-weight:900; color:#fff; font-family:'Playfair Display',serif;">200+</div>
+            <div style="color:rgba(255,255,255,0.8); font-size:0.85rem; font-weight:600; text-transform:uppercase; letter-spacing:1px;">Konten Sosmed</div>
+        </div>
+        <div>
+            <div style="font-size:2.2rem; font-weight:900; color:#fff; font-family:'Playfair Display',serif;">98%</div>
+            <div style="color:rgba(255,255,255,0.8); font-size:0.85rem; font-weight:600; text-transform:uppercase; letter-spacing:1px;">Klien Puas</div>
+        </div>
+    </div>
+</section>
+
+<a href="https://wa.me/6289672243234" class="floating-wa" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+<footer>
+    <p>© 2026 <span>PinkPreneur Hub</span> | Muhammad Daffa Lailqodri & Fajar Fadilah Akbar. All Rights Reserved.</p>
+</footer>
+<script type="text/javascript">
+function googleTranslateElementInit() {
+    new google.translate.TranslateElement({ pageLanguage: "id", includedLanguages: "en,ar,zh-CN,ja,ko,ms,fr,de,es", layout: google.translate.TranslateElement.InlineLayout.SIMPLE, autoDisplay: false }, "google_translate_element");
+}
+</script>
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script src="script.js"></script>
+</body>
+</html>
